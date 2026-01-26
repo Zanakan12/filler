@@ -167,3 +167,7 @@ And his response:
 
 - Create a graphic visualizer for this project.
 - Create a player that can beat our `terminator` robot.
+
+### Visualizer
+This project includes a web-based visualizer. See [web_visualizer/README.md](web_visualizer/README.md) for installation and usage instructions.
+
