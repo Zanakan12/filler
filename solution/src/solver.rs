@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Point {
@@ -128,4 +128,40 @@ fn is_valid(x: i32, y: i32, grid: &Grid, piece: &Piece, my_chars: &[char]) -> bo
 
 fn distance(x1: i32, y1: i32, x2: i32, y2: i32) -> f64 {
     (((x1 - x2).pow(2) + (y1 - y2).pow(2)) as f64).sqrt()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_distance() {
+        assert_eq!(distance(0, 0, 3, 4), 5.0);
+    }
+
+    #[test]
+    fn test_is_valid_simple() {
+        // 3x3 grid
+        let cells = vec![
+            vec!['.', '.', '.'],
+            vec!['.', 'a', '.'],
+            vec!['.', '.', '.'],
+        ];
+        let grid = Grid { width: 3, height: 3, cells };
+        
+        // Piece 1x1
+        let p_cells = vec![vec!['O']];
+        let piece = Piece { width: 1, height: 1, cells: p_cells };
+        
+        let my_chars = vec!['a', '@'];
+        
+        // Place on top of 'a' -> Overlap 1. Valid?
+        // piece 'O' overlaps 'a'.
+        // logic: if my_chars contains grid_char -> overlap++
+        // So yes, (1, 1) should be valid if it's the only overlap.
+        assert!(is_valid(1, 1, &grid, &piece, &my_chars));
+        
+        // Place empty space (0,0) -> Overlap 0. Invalid.
+        assert!(!is_valid(0, 0, &grid, &piece, &my_chars));
+    }
 }

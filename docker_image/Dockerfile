@@ -13,4 +13,4 @@ RUN cd /filler/visualizer && cargo build --release
 WORKDIR /filler/
 
 EXPOSE 8080
-ENTRYPOINT /bin/bash
+CMD ["/bin/bash"]
